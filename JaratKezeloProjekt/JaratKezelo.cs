@@ -1,6 +1,6 @@
 ﻿namespace JaratKezeloProjekt
 {
-    public class Class1
+    public class JaratKezelo
     {
 
     }
