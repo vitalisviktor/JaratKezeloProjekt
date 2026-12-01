@@ -27,7 +27,7 @@ namespace JaratKezeloProjekt
 
         public void UjJaratLetrehozas()
         {
-            Assert.DoesNotThrow(() => jk.UjJarat("5678", "Budapest", "Budapest", DateTime.Now));
+            Assert.That(() => jk.UjJarat("5678", "Budapest", "Budapest", DateTime.Now), Throws.Nothing);
         }
 
         [Test]

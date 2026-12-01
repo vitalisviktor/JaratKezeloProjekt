@@ -9,14 +9,14 @@
 
         public void UjJarat(string jaratSzam, string repterHonnan, string repterHova, DateTime indulas)
         {
-            foreach(var i in jaratok)
+            foreach (var i in jaratok)
             {
                 if (i.Jaratszam == jaratSzam)
                 {
                     throw new ArgumentException();
                 }
             }
-            jaratok.Add(new Jarat(jaratSzam,repterHonnan,repterHova,indulas));
+            jaratok.Add(new Jarat(jaratSzam, repterHonnan, repterHova, indulas));
 
         }
 
@@ -24,9 +24,9 @@
         {
             bool containsId = false;
 
-            foreach(var i in jaratok)
+            foreach (var i in jaratok)
             {
-                if(i.Jaratszam == jaratSzam)
+                if (i.Jaratszam == jaratSzam)
                 {
                     containsId = true;
                 }
@@ -34,18 +34,18 @@
             if (containsId)
             {
 
-            
-            foreach(var i in jaratok)
-            {
-                if(i.Jaratszam == jaratSzam)
+
+                foreach (var i in jaratok)
                 {
-                    i.Keses += keses;
-                    if(i.Keses < 0)
+                    if (i.Jaratszam == jaratSzam)
                     {
-                        throw new InvalidOperationException();
+                        i.Keses += keses;
+                        if (i.Keses < 0)
+                        {
+                            throw new InvalidOperationException();
+                        }
                     }
                 }
-            }
             }
             else
             {
@@ -56,7 +56,22 @@
 
         public DateTime MikorIndul(string jaratSzam)
         {
-            throw new NotImplementedException();
+
+
+
+
+            foreach (var i in jaratok)
+            {
+                if (i.Jaratszam == jaratSzam)
+                {
+                    return i.Indulas.AddMinutes(i.Keses);
+                }
+            }
+
+
+
+            throw new ArgumentException();
+
 
         }
 
