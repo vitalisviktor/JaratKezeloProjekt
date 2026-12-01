@@ -77,7 +77,13 @@ namespace JaratKezeloProjekt
 
         }
 
+        [Test]
 
+        public void RosszJaratszam()
+        {
+            Assert.That(() => jk.Keses("5678", 10), Throws.TypeOf<ArgumentException>());
+
+        }
 
     }
 }

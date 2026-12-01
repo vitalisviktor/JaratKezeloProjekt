@@ -22,7 +22,35 @@
 
         public void Keses(string jaratSzam, int keses)
         {
-            throw new NotImplementedException();
+            bool containsId = false;
+
+            foreach(var i in jaratok)
+            {
+                if(i.Jaratszam == jaratSzam)
+                {
+                    containsId = true;
+                }
+            }
+            if (containsId)
+            {
+
+            
+            foreach(var i in jaratok)
+            {
+                if(i.Jaratszam == jaratSzam)
+                {
+                    i.Keses += keses;
+                    if(i.Keses < 0)
+                    {
+                        throw new InvalidOperationException();
+                    }
+                }
+            }
+            }
+            else
+            {
+                throw new ArgumentException();
+            }
 
         }
 
