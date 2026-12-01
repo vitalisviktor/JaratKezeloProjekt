@@ -6,14 +6,20 @@ using System.Text;
 namespace JaratKezeloProjekt
 {
     [TestFixture]
-    internal class JaratTests
+    public class JaratTests
     {
         JaratKezelo jk;
+
+        DateTime indulas;
+
         [SetUp]
         public void SetUp()
         {
             jk = new JaratKezelo();
-            jk.UjJarat("1234", "a", "b", DateTime.Now);
+
+            indulas = DateTime.Now;
+
+            jk.UjJarat("1234", "a", "b", indulas);
         }
 
 
@@ -29,7 +35,7 @@ namespace JaratKezeloProjekt
         public void AzonosJaratSzam()
         {
             
-            Assert.That(() => jk.UjJarat("1234", "b", "a", DateTime.Today), Throws.TypeOf<ArgumentException>());
+            Assert.That(() => jk.UjJarat("1234", "b", "a", DateTime.Now), Throws.TypeOf<ArgumentException>());
         }
 
         [Test]
@@ -84,6 +90,40 @@ namespace JaratKezeloProjekt
             Assert.That(() => jk.Keses("5678", 10), Throws.TypeOf<ArgumentException>());
 
         }
+
+
+        [Test]
+
+        public void MikorIndulKesesNelkul()
+        {
+            Assert.That(jk.MikorIndul("1234"), Is.EqualTo(indulas));
+        }
+
+        [Test]
+
+        public void MikorIndulKesessel()
+        {
+            jk.Keses("1234", 10);
+            Assert.That(jk.MikorIndul("1234"), Is.EqualTo(indulas.AddMinutes(10)));
+
+        }
+
+        [Test]
+
+        public void MikorIndulRosszJaratSzammal()
+        {
+            Assert.That(() => jk.MikorIndul("64532"), Throws.TypeOf<ArgumentException>());
+        }
+
+
+        [Test]
+
+        public void JaratokRepuloterrol()
+        {
+            Assert.That(jk.JaratokRepuloterrol("a"), Is.EqualTo(new List<String>() { "1234" }));
+        }
+
+
 
     }
 }
