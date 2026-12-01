@@ -72,7 +72,7 @@
 
             throw new ArgumentException();
 
-
+            
         }
 
         public List<string> JaratokRepuloterrol(string repter)
@@ -84,6 +84,10 @@
                 {
                     jaratSzamok.Add(i.Jaratszam);
                 }
+            }
+            if (jaratSzamok.Count == 0)
+            {
+                throw new ArgumentException();
             }
             return jaratSzamok;
         }

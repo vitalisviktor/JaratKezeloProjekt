@@ -120,14 +120,22 @@ namespace JaratKezeloProjekt
 
         public void JaratokRepuloterrolEgy()
         {
-            Assert.That(jk.JaratokRepuloterrol("a"), Is.EqualTo(new List<String>() { "1234" }));
+            Assert.That(jk.JaratokRepuloterrol("a"), Is.EqualTo(new List<string>() { "1234" }));
         }
 
         [Test]
         public void JaratokRepuloterrolTobb()
         {
             jk.UjJarat("5678", "a", "b", DateTime.Now);
-            Assert.That(jk.JaratokRepuloterrol("a"), Is.EqualTo(new List<String>() { "1234","5678" }));
+            Assert.That(jk.JaratokRepuloterrol("a"), Is.EqualTo(new List<string>() { "1234","5678" }));
+        }
+
+        [Test]
+
+        public void NemLetezoRepuloterrol()
+        {
+            Assert.That(() => jk.JaratokRepuloterrol("awysexdrcftvgzbhuj"), Throws.TypeOf<ArgumentException>());
+
         }
 
     }
