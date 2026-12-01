@@ -77,7 +77,15 @@
 
         public List<string> JaratokRepuloterrol(string repter)
         {
-            throw new NotImplementedException();
+            List<string> jaratSzamok = new List<string>();
+            foreach (var i in jaratok)
+            {
+                if (i.HonnanRepter == repter)
+                {
+                    jaratSzamok.Add(i.Jaratszam);
+                }
+            }
+            return jaratSzamok;
         }
     }
 }
