@@ -9,7 +9,14 @@
 
         public void UjJarat(string jaratSzam, string repterHonnan, string repterHova, DateTime indulas)
         {
-            throw new NotImplementedException();
+            foreach(var i in jaratok)
+            {
+                if (i.Jaratszam == jaratSzam)
+                {
+                    throw new ArgumentException();
+                }
+            }
+            jaratok.Add(new Jarat(jaratSzam,repterHonnan,repterHova,indulas));
 
         }
 

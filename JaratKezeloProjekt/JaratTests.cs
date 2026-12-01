@@ -10,7 +10,7 @@ namespace JaratKezeloProjekt
     {
         JaratKezelo jk;
         [SetUp]
-        void SetUp()
+        public void SetUp()
         {
             jk = new JaratKezelo();
         }
@@ -18,11 +18,27 @@ namespace JaratKezeloProjekt
 
         [Test]
 
-        void UjJaratLetrehozas()
+        public void UjJaratLetrehozas()
         {
-            Assert.DoesNotThrow(() => jk.UjJarat("1234","Budapest","Budapest",DateTime.Now));
-            
+            Assert.DoesNotThrow(() => jk.UjJarat("1234", "Budapest", "Budapest", DateTime.Now));
         }
+
+        [Test]
+
+        public void AzonosJaratSzam()
+        {
+            jk.UjJarat("1234", "a", "b", DateTime.Now);
+            Assert.That(() => jk.UjJarat("1234", "b", "a", DateTime.Today), Throws.TypeOf<ArgumentException>());
+        }
+
+        [Test]
+
+        public void UjJaratHozzaadva()
+        {
+            jk.UjJarat("1234", "a", "b", DateTime.Now);
+            Assert.That(jk.Jaratok.Count, Is.EqualTo(1));
+        }
+
 
 
     }
