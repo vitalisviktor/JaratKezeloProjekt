@@ -45,6 +45,14 @@ namespace JaratKezeloProjekt
             jk.UjJarat("5678", "a", "b", DateTime.Now);
             Assert.That(jk.Jaratok.Count, Is.EqualTo(2));
         }
+        [Test]
+
+        public void KesesAlapbolNulla()
+        {
+            Assert.That(jk.Jaratok[0].Keses, Is.EqualTo(0));
+
+        }
+
 
         [Test]
 

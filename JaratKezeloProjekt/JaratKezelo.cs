@@ -2,21 +2,23 @@
 {
     public class JaratKezelo
     {
+        public JaratKezelo()
+        {
+            Jaratok = new List<Jarat>();
+        }
 
-        private List<Jarat> jaratok = new List<Jarat>();
-
-        internal List<Jarat> Jaratok { get => jaratok; set => jaratok = value; }
+        internal List<Jarat> Jaratok { get; set; }
 
         public void UjJarat(string jaratSzam, string repterHonnan, string repterHova, DateTime indulas)
         {
-            foreach (var i in jaratok)
+            foreach (var i in Jaratok)
             {
                 if (i.Jaratszam == jaratSzam)
                 {
                     throw new ArgumentException();
                 }
             }
-            jaratok.Add(new Jarat(jaratSzam, repterHonnan, repterHova, indulas));
+            Jaratok.Add(new Jarat(jaratSzam, repterHonnan, repterHova, indulas));
 
         }
 
@@ -24,7 +26,7 @@
         {
             bool containsId = false;
 
-            foreach (var i in jaratok)
+            foreach (var i in Jaratok)
             {
                 if (i.Jaratszam == jaratSzam)
                 {
@@ -35,7 +37,7 @@
             {
 
 
-                foreach (var i in jaratok)
+                foreach (var i in Jaratok)
                 {
                     if (i.Jaratszam == jaratSzam)
                     {
@@ -60,7 +62,7 @@
 
 
 
-            foreach (var i in jaratok)
+            foreach (var i in Jaratok)
             {
                 if (i.Jaratszam == jaratSzam)
                 {
@@ -78,7 +80,7 @@
         public List<string> JaratokRepuloterrol(string repter)
         {
             List<string> jaratSzamok = new List<string>();
-            foreach (var i in jaratok)
+            foreach (var i in Jaratok)
             {
                 if (i.HonnanRepter == repter)
                 {
